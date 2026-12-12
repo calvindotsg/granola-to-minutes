@@ -39,6 +39,8 @@ THE RULES. No GitHub review is read: Calvin, 12 Dec 2026 (records c461edcd 09:23
               and its test does not: a test file in its directory named for it, else any test file there.
 
 THE TRUSTED JUDGE (GATE_TRUSTED_JUDGE=1)
+    FAILS CLOSED today (TWO_KEY_ENFORCED = False): nothing in the merge path reads the tag, so with the variable set the
+    judge rules stay hard and a refusal line says so (Codex, claude-code-user-config#832). The text below is what the tag will mean once a caller enforces it.
     Calvin, 26 Nov 2026 10:11:28 SGT (record 919abb82, "Two keys for four hits"): a change to the judge lands on
     two keys, with no review by him. When the caller sets GATE_TRUSTED_JUDGE=1, the gatefile, rulesfile, workflows
     and codeowners rules no longer need Calvin: their hits print as a tag, `judge=<reasons>`, at the end of the
@@ -85,6 +87,8 @@ ITEMS: list = []
 HARD_RULES = ("settings", "gatefile", "rulesfile", "workflows")   # liftable by a plan's Lift: row
 FAIL_RULES = ("scan", "guards")                                   # never liftable: the builder fixes them
 GATE_WORD = re.compile(r"\bgate\b", re.I)
+# A line that decides whether or when a job or step runs: added to a file that holds the gate, it is hard.
+COND_LINE = re.compile(r"^\s*(?:-\s+)?(?:if|continue-on-error|needs|timeout-minutes|branches|branches-ignore|paths|paths-ignore|types|on)\s*:")
 
 
 SECRETS = [
@@ -347,12 +351,16 @@ def config_safety(base: str, changed: list) -> list:
     lost, other = [], []
     for path in [p for p in changed if p.startswith(".github/workflows/")]:
         hunk, here = False, []
+        held = bool(GATE_WORD.search(show(base, path) or ""))   # the base file holds the gate job or step
         for line in git("--literal-pathspecs", "diff", "-U0", "--text", "--no-textconv", "--no-color", "--no-ext-diff",
                         "--no-renames", base, "HEAD", "--", path).split("\n"):
             if line.startswith("@@"):
                 hunk = True
-            elif hunk and line.startswith("-") and GATE_WORD.search(line):
+            elif hunk and line.startswith("-") and (held or GATE_WORD.search(line)):
                 here.append(f"{path}: {line[1:].strip()[:80]}")
+            elif hunk and held and line.startswith("+") and COND_LINE.match(line[1:]):
+                # Codex review of #832: `if: always()` -> `if: false` leaves ./gate untouched but stops it running.
+                here.append(f"{path}: + {line[1:].strip()[:80]}")
         lost += here
         if not here:
             other.append(path)
@@ -363,6 +371,10 @@ def config_safety(base: str, changed: list) -> list:
 
 CODEOWNERS_FILES = (".github/CODEOWNERS", "CODEOWNERS", "docs/CODEOWNERS")   # GitHub's order: the first one found
 JUDGE_RULES = ("gatefile", "rulesfile", "workflows", "codeowners")   # tags, not Calvin, under a trusted judge
+# Codex review of claude-code-user-config#832 (P1): GATE_TRUSTED_JUDGE turns the judge hits into a `judge=` tag, but
+# ./gate drops the tag and merge-green never reads it, so no caller enforces the two keys. Until one does, the switch
+# fails closed: the judge rules stay hard. Flip this only in the PR that makes the merge path read the tag.
+TWO_KEY_ENFORCED = False
 
 
 def blob(rev: str, path: str):
@@ -499,6 +511,8 @@ def main(argv: list[str]) -> int:
         trusted, refused = trusted_judge(base)
     except RuntimeError as e:
         trusted, refused = False, f"cannot compare the judge with the base: {e}"
+    if trusted and not TWO_KEY_ENFORCED:
+        trusted, refused = False, "nothing in the merge path enforces the two keys yet"
     if refused:
         print(f"gate-rules: trusted judge refused: {refused}; the judge rules need Calvin")
     judged = [h for h in hits if trusted and h[0] in JUDGE_RULES]
