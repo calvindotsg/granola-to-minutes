@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.6](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.5...v0.5.6) (2026-12-12)
+
+
+### Documentation
+
+* **root:** drop a stale line number and an incident note from CLAUDE.md ([#82](https://github.com/calvindotsg/granola-to-minutes/issues/82)) ([7ace3b7](https://github.com/calvindotsg/granola-to-minutes/commit/7ace3b7406b9907a15ecfb771c59e97b5b96ae24))
+
 ## [0.5.5](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.4...v0.5.5) (2026-12-12)
 
 
