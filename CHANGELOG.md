@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.5.5](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.4...v0.5.5) (2026-12-12)
+
+
+### Miscellaneous
+
+* **gate:** re-pin gate-rules.py (stops-the-gate workflow change is hard; GATE_TRUSTED_JUDGE fails closed) ([#81](https://github.com/calvindotsg/granola-to-minutes/issues/81)) ([1a079fe](https://github.com/calvindotsg/granola-to-minutes/commit/1a079fe8df8c63bca4634d8453129fe87b96f3c2))
+
+
+### CI/CD
+
+* **deps:** bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#73](https://github.com/calvindotsg/granola-to-minutes/issues/73)) ([057dc3d](https://github.com/calvindotsg/granola-to-minutes/commit/057dc3d2df24efd94b897cc8b6e79887f44de71b))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([#77](https://github.com/calvindotsg/granola-to-minutes/issues/77)) ([9ed6bd1](https://github.com/calvindotsg/granola-to-minutes/commit/9ed6bd1174d16191309b05a9b3adeacd781877ff))
+* **deps:** bump pnpm/action-setup from 6.1.0 to 6.1.1 ([#72](https://github.com/calvindotsg/granola-to-minutes/issues/72)) ([718dc0b](https://github.com/calvindotsg/granola-to-minutes/commit/718dc0bcfa5bf06f2bb619021eed53bb545cebb9))
+
 ## [0.5.4](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.3...v0.5.4) (2026-11-28)
 
 
