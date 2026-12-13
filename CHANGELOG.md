@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.7](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.6...v0.5.7) (2026-12-13)
+
+
+### Tests
+
+* **contract:** re-pin upstream watch to Minutes 0.41.1 ([#86](https://github.com/calvindotsg/granola-to-minutes/issues/86)) ([bcbd77f](https://github.com/calvindotsg/granola-to-minutes/commit/bcbd77f056b9102e9833b94877a9629801419939))
+
+
+### Documentation
+
+* **root:** bring the CLAUDE.md release notes up to date ([#84](https://github.com/calvindotsg/granola-to-minutes/issues/84)) ([6d34c96](https://github.com/calvindotsg/granola-to-minutes/commit/6d34c96319206b48defaee6c2a7184e1e1d24d29))
+
 ## [0.5.6](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.5...v0.5.6) (2026-12-12)
 
 
