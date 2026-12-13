@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/calvindotsg/granola-to-minutes/tests/contract/speaker-map.overlay.json",
   "title": "SpeakerMapOverlay",
-  "description": "Covers speaker_map, which minutes-frontmatter.schema.json has no property for even though minutes_reader::types::Frontmatter declares it. Transcribed from crates/reader/src/types.rs at Minutes 0.25.1. See PROVENANCE.md.",
+  "description": "Covers speaker_map, which minutes-frontmatter.schema.json has no property for even though minutes_reader::types::Frontmatter declares it. Transcribed from crates/reader/src/types.rs at Minutes 0.25.1; SpeakerAttribution, Confidence and AttributionSource unchanged through 0.41.1. See PROVENANCE.md.",
   "type": "object",
   "properties": {
     "speaker_map": {
