@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.8](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.7...v0.5.8) (2026-12-17)
+
+
+### Miscellaneous
+
+* **deps-dev:** bump the dev-dependencies group with 4 updates ([#88](https://github.com/calvindotsg/granola-to-minutes/issues/88)) ([7b91770](https://github.com/calvindotsg/granola-to-minutes/commit/7b9177013eb4e149cfff8e5e99ca923772119148))
+
+
+### CI/CD
+
+* **deps:** bump googleapis/release-please-action from 5.0.0 to 5.0.2 ([#87](https://github.com/calvindotsg/granola-to-minutes/issues/87)) ([d6bf491](https://github.com/calvindotsg/granola-to-minutes/commit/d6bf491524175369605bec3ebe137ef44b44d9f5))
+
 ## [0.5.7](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.6...v0.5.7) (2026-12-13)
 
 
