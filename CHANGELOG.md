@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.5.9](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.8...v0.5.9) (2026-12-24)
+
+
+### Tests
+
+* **contract:** refresh the Minutes schema to 0.46.0 ([#91](https://github.com/calvindotsg/granola-to-minutes/issues/91)) ([517fee7](https://github.com/calvindotsg/granola-to-minutes/commit/517fee7c0096eb3e39f0112d74636af66085d25e))
+
+
+### Miscellaneous
+
+* **deps-dev:** bump the dev-dependencies group with 3 updates ([#95](https://github.com/calvindotsg/granola-to-minutes/issues/95)) ([4227b7c](https://github.com/calvindotsg/granola-to-minutes/commit/4227b7ce2e94fa3ac29b71501a802060542d1aff))
+
+
+### CI/CD
+
+* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#93](https://github.com/calvindotsg/granola-to-minutes/issues/93)) ([0d1598c](https://github.com/calvindotsg/granola-to-minutes/commit/0d1598c4def898db035319544240e32e7f66ef67))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#94](https://github.com/calvindotsg/granola-to-minutes/issues/94)) ([951f201](https://github.com/calvindotsg/granola-to-minutes/commit/951f201243883c5e94e7130462f6694567697a93))
+
 ## [0.5.8](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.7...v0.5.8) (2026-12-17)
 
 
