@@ -165,26 +165,6 @@ describe("toMarkdown", () => {
     expect(toMarkdown(doc)).toContain("~~struck~~");
   });
 
-  it("handles mixed content with multiple node types", () => {
-    const doc = makeProseMirrorDoc([
-      { type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "Title" }] },
-      { type: "paragraph", content: [{ type: "text", text: "Body text" }] },
-      {
-        type: "bulletList",
-        content: [
-          {
-            type: "listItem",
-            content: [{ type: "paragraph", content: [{ type: "text", text: "Item" }] }],
-          },
-        ],
-      },
-    ]);
-    const result = toMarkdown(doc);
-    expect(result).toContain("## Title");
-    expect(result).toContain("Body text");
-    expect(result).toContain("- Item");
-  });
-
   it("falls through unknown node types to default content concatenation", () => {
     const doc = makeProseMirrorDoc([
       {

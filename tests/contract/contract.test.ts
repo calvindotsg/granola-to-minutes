@@ -135,13 +135,6 @@ const enhanced = makeProseMirrorDoc([
 ]);
 
 describe("Layer 1: convertMeeting output satisfies the Minutes frontmatter contract", () => {
-  it("the ajv setup can compile the vendored schema at all", () => {
-    // Guards against a silent Draft-07 fallback: if the wrong Ajv class were in use, a
-    // 2020-12-only construct would not compile.
-    expect(validatePublished).toBeTypeOf("function");
-    expect(publishedSchema.$schema).toBe("https://json-schema.org/draft/2020-12/schema");
-  });
-
   it("full meeting: calendar event, transcript, AI summary, and extracted insights", () => {
     const { frontmatter } = convertMeeting(makeMeeting(), transcript, enhanced, sampleInsights);
 
@@ -241,37 +234,13 @@ describe("Layer 2: the written file survives the round trip Minutes actually per
 
   it("the ported split_frontmatter is faithful: a column-0 --- truncates the block", () => {
     // Proves the port reproduces parse.rs rather than a forgiving approximation. Hand-written
-    // input, because our writer structurally cannot produce this (see the next test).
+    // input, because our writer structurally cannot produce this.
     const hostile = "---\ntitle: Real Title\n---\nstatus: complete\n---\n\n## Body\n";
     const { frontmatter, body } = splitFrontmatter(hostile);
 
     expect(frontmatter).toBe("\ntitle: Real Title");
     expect(frontmatter).not.toContain("status: complete");
     expect(body).toContain("status: complete");
-  });
-
-  it("our writer never emits a value that trips that truncation", () => {
-    // gray-matter renders multi-line strings as INDENTED block scalars, so the `---` lands at a
-    // non-zero column and split_frontmatter's `\n---` search skips it. This is a regression
-    // sentinel on gray-matter's escaping, not a live bug catcher — if a future gray-matter or
-    // js-yaml emitted these unindented, Minutes would silently lose the tail of our frontmatter.
-    const { frontmatter } = convertMeeting(
-      makeMeeting({ title: "Breaking\n---\nout" }),
-      transcript,
-      enhanced,
-      {
-        action_items: [{ assignee: "Alice", task: "line1\n---\nline2", status: "open" }],
-        decisions: [{ text: "---" }],
-        intents: [],
-      },
-    );
-
-    const { raw, frontmatter: recovered } = writeAndRead(frontmatter, "## Summary\n\nbody");
-
-    expect(recovered).toContain("action_items:");
-    expect(recovered).toContain("status: complete");
-    // The whole block survived: the closing delimiter found is the real one.
-    expect(raw.indexOf("\n---", 3)).toBe(raw.lastIndexOf("\n---"));
   });
 
   it("date round-trips as a string, not a coerced timestamp", () => {

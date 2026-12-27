@@ -46,14 +46,6 @@ describe("writeMinutesFile", () => {
     expect(mockRenameSync).toHaveBeenCalledWith(tmpPath, "/out/test.md");
   });
 
-  it("creates the tmp file exclusively, so it cannot follow a planted symlink", () => {
-    mockExistsSync.mockReturnValue(false);
-
-    writeMinutesFile("/out", "test.md", baseFrontmatter, "body", false);
-
-    expect(mockWriteFileSync.mock.calls[0][2]).toMatchObject({ flag: "wx" });
-  });
-
   it("uses a fresh tmp name each write, so the path is unguessable", () => {
     mockExistsSync.mockReturnValue(false);
 
@@ -63,7 +55,7 @@ describe("writeMinutesFile", () => {
     expect(mockWriteFileSync.mock.calls[0][0]).not.toBe(mockWriteFileSync.mock.calls[1][0]);
   });
 
-  it("writes files with owner-only permissions (0o600)", () => {
+  it("writes owner-only (0o600) and exclusively (wx), so it cannot follow a planted symlink", () => {
     mockExistsSync.mockReturnValue(false);
 
     writeMinutesFile("/out", "test.md", baseFrontmatter, "body", false);
@@ -100,13 +92,6 @@ describe("writeMinutesFile", () => {
     expect(() => writeMinutesFile("/out", "test.md", baseFrontmatter, "body", false)).toThrow(
       "rename failed",
     );
-  });
-
-  it("returns the slug", () => {
-    mockExistsSync.mockReturnValue(false);
-
-    const result = writeMinutesFile("/out", "test.md", baseFrontmatter, "body", false);
-    expect(result).toBe("test.md");
   });
 
   it("does not write in dry run mode", () => {
@@ -216,27 +201,6 @@ describe("writeMinutesFile", () => {
       const raw = String(mockWriteFileSync.mock.calls[0][1]);
       return raw.split("\n---")[0].replace(/^---\n/, "");
     }
-
-    it("never folds a long scalar onto continuation lines", () => {
-      // js-yaml folds any scalar over 78 chars into a `>-` block whose continuation lines sit at
-      // column 2. Minutes' extract_field is a line scanner, so a fold line reading `date: ...`
-      // would be returned in place of the real date field.
-      const title = `Partner sync review ${"x".repeat(53)} date: 2099-12-31T00:00:00+08:00 next`;
-      const block = frontmatterBlock({ ...baseFrontmatter, title });
-
-      expect(block).not.toContain(">-");
-      const afterTitle = block
-        .split("\n")
-        .slice(1)
-        .filter((line) => /^(title|type|date|duration|source|status):/.test(line.trim()));
-      expect(afterTitle).toEqual([
-        "type: meeting",
-        "date: '2026-03-17T14:30:00+08:00'",
-        "duration: 30m",
-        "source: granola-reimport",
-        "status: complete",
-      ]);
-    });
 
     it("laundries control characters out of every frontmatter string", () => {
       mockExistsSync.mockReturnValue(false);

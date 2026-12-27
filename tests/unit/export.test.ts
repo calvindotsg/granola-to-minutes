@@ -53,13 +53,7 @@ describe("runExport", () => {
   describe("--since validation", () => {
     it("throws on invalid date string", async () => {
       await expect(runExport(makeOptions({ since: "not-a-date" }))).rejects.toThrow(
-        'Invalid --since date: "not-a-date"',
-      );
-    });
-
-    it("throws with format hint in error message", async () => {
-      await expect(runExport(makeOptions({ since: "yesterday" }))).rejects.toThrow(
-        "ISO 8601 format",
+        /Invalid --since date: "not-a-date".*ISO 8601 format/s,
       );
     });
 
@@ -140,7 +134,9 @@ describe("runExport", () => {
     it("still reports a genuinely unknown id as not found", async () => {
       mockListMeetings.mockResolvedValue([makeMeeting({ id: "test-meeting-id-001" })]);
 
-      await expect(runExport(makeOptions({ noteId: "nope-nope" }))).rejects.toThrow(/not found/);
+      await expect(runExport(makeOptions({ noteId: "nope-nope" }))).rejects.toThrow(
+        /nope-nope.*not found|not found.*nope-nope/,
+      );
     });
   });
 
