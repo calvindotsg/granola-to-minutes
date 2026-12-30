@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.5.9](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.8...v0.5.9) (2026-12-30)
+
+
+### Tests
+
+* **contract:** refresh the Minutes schema to 0.46.0 ([#91](https://github.com/calvindotsg/granola-to-minutes/issues/91)) ([517fee7](https://github.com/calvindotsg/granola-to-minutes/commit/517fee7c0096eb3e39f0112d74636af66085d25e))
+* **src:** drop cases that repeat another test or copy a constant ([#96](https://github.com/calvindotsg/granola-to-minutes/issues/96)) ([3f884f2](https://github.com/calvindotsg/granola-to-minutes/commit/3f884f28acf35c160ab9aed75348175491fc8bc1))
+
+
+### Documentation
+
+* **root:** open the README with the repo's About line ([#98](https://github.com/calvindotsg/granola-to-minutes/issues/98)) ([7a7a329](https://github.com/calvindotsg/granola-to-minutes/commit/7a7a3299a8dcd8d4e51fe788673e3d8074bdfd1c))
+
+
+### Miscellaneous
+
+* **deps-dev:** bump the dev-dependencies group with 3 updates ([#95](https://github.com/calvindotsg/granola-to-minutes/issues/95)) ([4227b7c](https://github.com/calvindotsg/granola-to-minutes/commit/4227b7ce2e94fa3ac29b71501a802060542d1aff))
+* **gate:** re-pin gate-rules.py to calvindotsg/.github[#37](https://github.com/calvindotsg/granola-to-minutes/issues/37) ([#97](https://github.com/calvindotsg/granola-to-minutes/issues/97)) ([8bf989d](https://github.com/calvindotsg/granola-to-minutes/commit/8bf989d4b4e93bf04ee736ec0b2eed0527ad9cf1))
+
+
+### CI/CD
+
+* **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0 ([#93](https://github.com/calvindotsg/granola-to-minutes/issues/93)) ([0d1598c](https://github.com/calvindotsg/granola-to-minutes/commit/0d1598c4def898db035319544240e32e7f66ef67))
+* **deps:** bump googleapis/release-please-action from 5.0.2 to 5.0.4 ([#94](https://github.com/calvindotsg/granola-to-minutes/issues/94)) ([951f201](https://github.com/calvindotsg/granola-to-minutes/commit/951f201243883c5e94e7130462f6694567697a93))
+
 ## [0.5.8](https://github.com/calvindotsg/granola-to-minutes/compare/v0.5.7...v0.5.8) (2026-12-17)
 
 
