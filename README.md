@@ -6,7 +6,7 @@
 [![last commit](https://img.shields.io/github/last-commit/calvindotsg/granola-to-minutes)](https://github.com/calvindotsg/granola-to-minutes/commits/main)
 [![license](https://img.shields.io/npm/l/granola-to-minutes)](./LICENSE)
 
-CLI migration tool that exports [Granola](https://granola.ai) meeting data — AI summaries, transcripts, and human notes — to [Minutes](https://github.com/silverstein/minutes)-native markdown with YAML frontmatter. Extracts structured action items and decisions through the Claude Code CLI, if you have it. Designed for one-time bulk migration from Granola's server-side storage.
+A CLI that copies [Granola](https://granola.ai)’s summaries, transcripts and notes into [Minutes](https://github.com/silverstein/minutes)-native markdown. The files carry YAML frontmatter. Extracts structured action items and decisions through the Claude Code CLI, if you have it. Designed for one-time bulk migration from Granola's server-side storage.
 
 ![granola-to-minutes demo](https://raw.githubusercontent.com/calvindotsg/granola-to-minutes/main/demo/demo.gif)
 
